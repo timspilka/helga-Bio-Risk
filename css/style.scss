@@ -1,0 +1,250 @@
+//COLORS
+$color-primary-500: #7ED6C3;
+$color-primary-400: #B2EBD5;
+
+$color-secondary-500: #BDB4ED;
+
+$color-natural-100: #fcfcfc;
+$color-natural-900: #0a0a0a;
+
+//PADDINGS
+$padding-large: 100px;
+$padding-large-mobile: 24px;
+
+//FONTS
+$font-p-large: clamp(1.5em, 2vw, 2em);
+$font-p-regular: clamp(1em, 1.3vw, 1.3em);
+$font-h6: clamp(1em, 1.3vw, 1.3em);
+$font-h2: clamp(1.8em, 2.2vw, 2.2em);
+
+$font-p-large-mobile: clamp(1em, 1.5vw, 1.5em);
+$font-p-regular-mobile: clamp(1em, 1.3vw, 1.3em);
+$font-h6-mobile: clamp(1.2em, 1.5vw, 1.5em);
+$font-h2-mobile: clamp(1.8em, 2.2vw, 2.2em);
+
+@font-face {
+  font-family: 'Helga';
+  src: url('/fonts/fa-solid-900.ttf') format('truetype');
+  font-style: normal;
+  font-display: swap; /* optional, improves rendering */
+}
+
+$font-family-header: "Helga", sans-serif;
+$font-family-body: "Helga", sans-serif;
+
+.hidden {
+  display: none;
+}
+
+a {
+  color: $color-natural-900;
+}
+
+h2 {
+  font-size: $font-h2;
+  font-family: $font-family-header;
+  word-break: break-word;
+}
+
+h6 {
+  font-size: $font-h6;
+  font-family: $font-family-header;
+}
+
+body, .body {
+  background-color: $color-primary-500;
+  display: flex;
+  align-items: center;
+  height: 100svh;
+  padding: 0;
+  margin: 0;
+  overflow:  hidden;
+  transition: background-color 0.5s ease-in-out;
+
+  &--slide-1 {
+    background-color: $color-secondary-500;
+  }
+
+  &--slide-2 {
+    background-color: $color-primary-400;
+  }
+}
+
+.max-width, .main-container {
+  max-width: 1920px;
+  padding-left: $padding-large;
+  padding-right: $padding-large;
+  margin: 0 auto;
+
+  @media (max-width: 991px) {
+    padding-left: $padding-large-mobile;
+    padding-right: $padding-large-mobile;
+  }
+}
+
+.main-container {
+  display: flex;
+  align-items: center;
+  height: 60%;
+  width: 100%;
+  gap: $padding-large;
+
+  @media (max-width: 991px) {
+    gap: $padding-large-mobile;
+    flex-direction: column-reverse;
+    height: calc(100% - 148px);
+    position: relative;
+    top: 0;
+    margin-bottom: 100px;
+  }
+}
+
+.phone-container {
+  flex: 2;
+  max-height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  height: 100%;
+
+  &__img-phone {
+    height: auto;
+    max-height: 100%;
+    max-width: 100%;
+  }
+
+  &__img-content {
+    height: auto;
+    position: absolute;
+    transform: skew(-1deg, -2deg) scaleX(0.75) scaleY(0.88) perspective(1000px) rotateX(-1deg) rotateY(10deg) rotateZ(-5deg) translate(25px, -13px);
+    left: 0;
+    max-height: 100%;
+    max-width: 100%;
+
+    @media (max-width: 991px) {
+      left:unset;
+    }
+  }
+
+  &__content-slide {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+
+    @media (max-width: 991px) {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 991px) {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.content-container {
+  flex: 3;
+  height: 70%;
+  position: relative;
+
+  &__footer {
+    display: flex;
+    gap: 50px;
+  }
+
+  &__text-container {
+    max-width: 70%;
+
+    @media (max-width: 991px) {
+      max-width: 100%;
+    }
+  }
+
+  &__content-slide {
+    transition: transform 0.5s ease-in-out;
+  }
+
+  @media (max-width: 991px) {
+    width: 100%;
+  }
+}
+
+.partners__logo {
+  height: 50px;
+}
+
+.p, p {
+  font-family: $font-family-body;
+
+
+  &--large {
+    font-size: $font-p-large;
+
+    @media (max-width: 991px) {
+      font-size: $font-p-large-mobile;
+    }
+  }
+
+  &--regular {
+    font-size: $font-p-regular;
+
+    @media (max-width: 991px) {
+      font-size: $font-p-regular-mobile;
+    }
+  }
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  background-color: #00000057;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  height: 70px;
+  width: 100%;
+
+  @media (max-width: 991px) {
+    height: 100px;
+  }
+}
+
+.footer-container {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  color: $color-natural-100;
+
+  &__close {
+    height: 40%;
+    filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(214deg) brightness(106%) contrast(98%);
+
+    @media (max-width: 991px) {
+      height: 30%;
+    }
+  }
+
+  &__content-left{
+    display: flex;
+    align-items: center;
+    gap: 60px;
+  }
+}
+
+.content-slide {
+  transform: translateY(0);
+  will-change: transform;
+  position: absolute;
+  max-width: 100%;
+
+  &--deactivated-under {
+    transform: translateY(100vh);
+  }
+
+  &--deactivated-upper {
+    transform: translateY(-100vh);
+  }
+}

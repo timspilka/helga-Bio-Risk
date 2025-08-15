@@ -1,0 +1,220 @@
+@font-face {
+  font-family: "Helga";
+  src: url("/fonts/fa-solid-900.ttf") format("truetype");
+  font-style: normal;
+  font-display: swap; /* optional, improves rendering */
+}
+.hidden {
+  display: none;
+}
+
+a {
+  color: #0a0a0a;
+}
+
+h2 {
+  font-size: clamp(1.8em, 2.2vw, 2.2em);
+  font-family: "Helga", sans-serif;
+  word-break: break-word;
+}
+
+h6 {
+  font-size: clamp(1em, 1.3vw, 1.3em);
+  font-family: "Helga", sans-serif;
+}
+
+body, .body {
+  background-color: #7ED6C3;
+  display: flex;
+  align-items: center;
+  height: 100svh;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  transition: background-color 0.5s ease-in-out;
+}
+body--slide-1, .body--slide-1 {
+  background-color: #BDB4ED;
+}
+body--slide-2, .body--slide-2 {
+  background-color: #B2EBD5;
+}
+
+.max-width, .main-container {
+  max-width: 1920px;
+  padding-left: 100px;
+  padding-right: 100px;
+  margin: 0 auto;
+}
+@media (max-width: 991px) {
+  .max-width, .main-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+.main-container {
+  display: flex;
+  align-items: center;
+  height: 60%;
+  width: 100%;
+  gap: 100px;
+}
+@media (max-width: 991px) {
+  .main-container {
+    gap: 24px;
+    flex-direction: column-reverse;
+    height: calc(100% - 148px);
+    position: relative;
+    top: 0;
+    margin-bottom: 100px;
+  }
+}
+
+.phone-container {
+  flex: 2;
+  max-height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+.phone-container__img-phone {
+  height: auto;
+  max-height: 100%;
+  max-width: 100%;
+}
+.phone-container__img-content {
+  height: auto;
+  position: absolute;
+  transform: skew(-1deg, -2deg) scaleX(0.75) scaleY(0.88) perspective(1000px) rotateX(-1deg) rotateY(10deg) rotateZ(-5deg) translate(25px, -13px);
+  left: 0;
+  max-height: 100%;
+  max-width: 100%;
+}
+@media (max-width: 991px) {
+  .phone-container__img-content {
+    left: unset;
+  }
+}
+.phone-container__content-slide {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 991px) {
+  .phone-container__content-slide {
+    justify-content: center;
+  }
+}
+@media (max-width: 991px) {
+  .phone-container {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.content-container {
+  flex: 3;
+  height: 70%;
+  position: relative;
+}
+.content-container__footer {
+  display: flex;
+  gap: 50px;
+}
+.content-container__text-container {
+  max-width: 70%;
+}
+@media (max-width: 991px) {
+  .content-container__text-container {
+    max-width: 100%;
+  }
+}
+.content-container__content-slide {
+  transition: transform 0.5s ease-in-out;
+}
+@media (max-width: 991px) {
+  .content-container {
+    width: 100%;
+  }
+}
+
+.partners__logo {
+  height: 50px;
+}
+
+.p, p {
+  font-family: "Helga", sans-serif;
+}
+.p--large, p--large {
+  font-size: clamp(1.5em, 2vw, 2em);
+}
+@media (max-width: 991px) {
+  .p--large, p--large {
+    font-size: clamp(1em, 1.5vw, 1.5em);
+  }
+}
+.p--regular, p--regular {
+  font-size: clamp(1em, 1.3vw, 1.3em);
+}
+@media (max-width: 991px) {
+  .p--regular, p--regular {
+    font-size: clamp(1em, 1.3vw, 1.3em);
+  }
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.3411764706);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  height: 70px;
+  width: 100%;
+}
+@media (max-width: 991px) {
+  footer {
+    height: 100px;
+  }
+}
+
+.footer-container {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  color: #fcfcfc;
+}
+.footer-container__close {
+  height: 40%;
+  filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(214deg) brightness(106%) contrast(98%);
+}
+@media (max-width: 991px) {
+  .footer-container__close {
+    height: 30%;
+  }
+}
+.footer-container__content-left {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.content-slide {
+  transform: translateY(0);
+  will-change: transform;
+  position: absolute;
+  max-width: 100%;
+}
+.content-slide--deactivated-under {
+  transform: translateY(100vh);
+}
+.content-slide--deactivated-upper {
+  transform: translateY(-100vh);
+}
+
+/*# sourceMappingURL=style.css.map */
